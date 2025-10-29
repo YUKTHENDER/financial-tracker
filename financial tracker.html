@@ -1,0 +1,109 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Tracker</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: blue;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      background: black;
+      padding: 20px;
+      max-width: 400px;
+      margin: auto;
+      border-radius: 5px;
+      
+    }
+    input, select, button {
+      width: 80%;
+      padding: 8px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .expense-list {
+      margin-top: 20px;
+    }
+    .expense-item {
+      background: #e3e3e3;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .delete-btn {
+      background: green;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1> Finance Tracker</h1>
+
+  <div class="container">
+    <label>Product Name:</label>
+    <input type="text" id="productName" placeholder="Enter product name">
+
+    <label>Expense:</label>
+    <input type="number" id="expenseAmount" placeholder="Enter expense amount">
+
+    <label>Category:</label>
+    <select id="category">
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Other</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="expenseDate">
+
+    <button onclick="addExpense()">Add Expense</button>
+
+    <div class="expense-list" id="expenseList"></div>
+  </div>
+
+  <script>
+    function addExpense() {
+      let name = document.getElementById('productName').value;
+      let amount = document.getElementById('expenseAmount').value;
+      let category = document.getElementById('category').value;
+      let date = document.getElementById('expenseDate').value;
+
+
+      let list = document.getElementById('expenseList');
+      let item = document.createElement('div');
+      item.className = 'expense-item';
+      item.innerHTML = `
+        <div>
+          <strong>${name}</strong> - ₹${amount} <br>
+          <small>${category} | ${date}</small>
+        </div>
+        <button class="delete-btn" onclick="this.parentElement.remove()">Delete</button>
+      `;
+      list.appendChild(item);
+
+      document.getElementById('productName').value = '';
+      document.getElementById('expenseAmount').value = '';
+      document.getElementById('category').value = 'Food';
+      document.getElementById('expenseDate').value = '';
+    }
+  </script>
+
+</body>
+</html>
